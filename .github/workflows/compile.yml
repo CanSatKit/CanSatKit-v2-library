@@ -1,0 +1,28 @@
+name: Compile examples
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile all examples for CanSat Kit v2 (Generic RP2350, 16 MB flash)
+        uses: arduino/compile-sketches@v1
+        with:
+          fqbn: rp2040:rp2040:generic_rp2350:flash=16777216_0
+          platforms: |
+            - name: rp2040:rp2040
+              source-url: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+          libraries: |
+            - source-path: ./
+          sketch-paths: |
+            - examples
+            - tests/first
+            - tests/second
+            - tests/_others/sd_and_radio
+          enable-deltas-report: false
+          verbose: false
